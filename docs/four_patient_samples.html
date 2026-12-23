@@ -54,8 +54,6 @@
 <script src="site_libs/dt-ext-buttons-1.13.6/js/buttons.print.min.js"></script>
 <link href="site_libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet" />
 <script src="site_libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
-<link href="site_libs/font-awesome-6.4.2/css/all.min.css" rel="stylesheet" />
-<link href="site_libs/font-awesome-6.4.2/css/v4-shims.min.css" rel="stylesheet" />
 
 <link rel="icon" href="https://github.com/workflowr/workflowr-assets/raw/main/img/reproducible.png">
 <!-- Add a small amount of space between sections. -->
@@ -353,22 +351,21 @@ div.tocify {
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
         <li>
-  <a href="index.html">Home</a>
+  <a href="one_patient_sample.html">one patient sample</a>
 </li>
 <li>
-  <a href="about.html">About</a>
+  <a href="four_patient_samples.html">four+two patient samples</a>
 </li>
 <li>
-  <a href="license.html">License</a>
+  <a href="clinic_data_analysis.html">clinical data</a>
+</li>
+<li>
+  <a href="fact_es.html">FACT ES analysis</a>
 </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">
         <li>
-  <a href="https://github.com/han16/BreastCancerEpigenetics">
-    <span class="fab fa-github"></span>
-     
-    Source code
-  </a>
+  <a></a>
 </li>
       </ul>
     </div><!--/.nav-collapse -->
@@ -396,7 +393,7 @@ div.tocify {
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-report" data-toggle="collapse" data-target="#workflowr-report">
 <span class="glyphicon glyphicon-list" aria-hidden="true"></span>
-workflowr <span class="glyphicon glyphicon-exclamation-sign text-danger"
+workflowr <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span>
 </button>
 </p>
@@ -407,8 +404,8 @@ aria-hidden="true"></span>
 </li>
 <li>
 <a data-toggle="tab" href="#checks"> Checks <span
-class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> </a>
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
+</a>
 </li>
 <li>
 <a data-toggle="tab" href="#versions">Past versions</a>
@@ -417,13 +414,13 @@ aria-hidden="true"></span> </a>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-10-01
+<strong>Last updated:</strong> 2026-12-23
 </p>
 <p>
 <strong>Checks:</strong> <span
-class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 6
+class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span> 7
 <span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> 1
+aria-hidden="true"></span> 0
 </p>
 <p>
 <strong>Knit directory:</strong> <code>BreastCancerEpigenetics/</code>
@@ -446,21 +443,18 @@ versions</em> tab lists the development history.
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguncommittedchanges">
-<span class="glyphicon glyphicon-exclamation-sign text-danger"
-aria-hidden="true"></span> <strong>R Markdown file:</strong> uncommitted
-changes </a>
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRMarkdownfilestronguptodate">
+<span class="glyphicon glyphicon-ok text-success"
+aria-hidden="true"></span> <strong>R Markdown file:</strong> up-to-date
+</a>
 </p>
 </div>
-<div id="strongRMarkdownfilestronguncommittedchanges"
+<div id="strongRMarkdownfilestronguptodate"
 class="panel-collapse collapse">
 <div class="panel-body">
-<p>The R Markdown file has unstaged changes. To know which version of
-the R Markdown file created these results, you’ll want to first commit
-it to the Git repo. If you’re still working on the analysis, you can
-ignore this warning. When you’re finished, you can run
-<code>wflow_publish</code> to commit the R Markdown file and build the
-HTML.</p>
+<p>Great! Since the R Markdown file has been committed to the Git
+repository, you know the exact version of the code that produced these
+results.</p>
 </div>
 </div>
 </div>
@@ -551,15 +545,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16BreastCancerEpigeneticstree38353288f41b5d3f9fddb9948821ec76871fff96targetblank3835328a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomhan16BreastCancerEpigeneticstree8575bce037d8e222d19a7136d027690117049b8atargetblank8575bcea">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/han16/BreastCancerEpigenetics/tree/38353288f41b5d3f9fddb9948821ec76871fff96" target="_blank">3835328</a>
+<a href="https://github.com/han16/BreastCancerEpigenetics/tree/8575bce037d8e222d19a7136d027690117049b8a" target="_blank">8575bce</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomhan16BreastCancerEpigeneticstree38353288f41b5d3f9fddb9948821ec76871fff96targetblank3835328a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomhan16BreastCancerEpigeneticstree8575bce037d8e222d19a7136d027690117049b8atargetblank8575bcea"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -569,7 +563,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/han16/BreastCancerEpigenetics/tree/38353288f41b5d3f9fddb9948821ec76871fff96" target="_blank">3835328</a>.
+<a href="https://github.com/han16/BreastCancerEpigenetics/tree/8575bce037d8e222d19a7136d027690117049b8a" target="_blank">8575bce</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -586,9 +580,6 @@ were generated:
 Ignored files:
     Ignored:    analysis/patient_complete_sequencing_profiles.png
     Ignored:    analysis/peaks_venn_diagram.png
-
-Unstaged changes:
-    Modified:   analysis/four_patient_samples.Rmd
 
 </code></pre>
 <p>
@@ -634,6 +625,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/han16/BreastCancerEpigenetics/blob/cd2746e7e2fd0a1ebd71ce976341c234cfe333fb/analysis/four_patient_samples.Rmd" target="_blank">cd2746e</a>
+</td>
+<td>
+han
+</td>
+<td>
+2026-10-01
+</td>
+<td>
+10/1/2026
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/han16/BreastCancerEpigenetics/cd2746e7e2fd0a1ebd71ce976341c234cfe333fb/docs/four_patient_samples.html" target="_blank">cd2746e</a>
+</td>
+<td>
+han
+</td>
+<td>
+2026-10-01
+</td>
+<td>
+10/1/2026
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -2576,6 +2601,17 @@ Date
 <tbody>
 <tr>
 <td>
+<a href="https://github.com/han16/BreastCancerEpigenetics/blob/cd2746e7e2fd0a1ebd71ce976341c234cfe333fb/docs/figure/four_patient_samples.Rmd/unnamed-chunk-14-1.png" target="_blank">cd2746e</a>
+</td>
+<td>
+han
+</td>
+<td>
+2026-10-01
+</td>
+</tr>
+<tr>
+<td>
 <a href="https://github.com/han16/BreastCancerEpigenetics/blob/38353288f41b5d3f9fddb9948821ec76871fff96/docs/figure/four_patient_samples.Rmd/unnamed-chunk-14-1.png" target="_blank">3835328</a>
 </td>
 <td>
@@ -3937,24 +3973,24 @@ anno_baseline &lt;- annotatePeak(baseline_unique_peaks,
                               TxDb = txdb, 
                               tssRegion = c(-3000, 3000), 
                               annoDb = &quot;org.Hs.eg.db&quot;)</code></pre>
-<pre><code>&gt;&gt; preparing features information...         2026-10-01 11:30:29 AM 
-&gt;&gt; identifying nearest features...       2026-10-01 11:30:29 AM 
-&gt;&gt; calculating distance from peak to TSS...  2026-10-01 11:30:29 AM 
-&gt;&gt; assigning genomic annotation...       2026-10-01 11:30:29 AM 
-&gt;&gt; adding gene annotation...             2026-10-01 11:30:32 AM 
-&gt;&gt; assigning chromosome lengths          2026-10-01 11:30:32 AM 
-&gt;&gt; done...                   2026-10-01 11:30:32 AM </code></pre>
+<pre><code>&gt;&gt; preparing features information...         2026-12-23 11:07:42 AM 
+&gt;&gt; identifying nearest features...       2026-12-23 11:07:42 AM 
+&gt;&gt; calculating distance from peak to TSS...  2026-12-23 11:07:42 AM 
+&gt;&gt; assigning genomic annotation...       2026-12-23 11:07:42 AM 
+&gt;&gt; adding gene annotation...             2026-12-23 11:07:45 AM 
+&gt;&gt; assigning chromosome lengths          2026-12-23 11:07:45 AM 
+&gt;&gt; done...                   2026-12-23 11:07:45 AM </code></pre>
 <pre class="r"><code>anno_followup &lt;- annotatePeak(followup_unique_peaks, 
                               TxDb = txdb, 
                               tssRegion = c(-3000, 3000), 
                               annoDb = &quot;org.Hs.eg.db&quot;)</code></pre>
-<pre><code>&gt;&gt; preparing features information...         2026-10-01 11:30:32 AM 
-&gt;&gt; identifying nearest features...       2026-10-01 11:30:32 AM 
-&gt;&gt; calculating distance from peak to TSS...  2026-10-01 11:30:33 AM 
-&gt;&gt; assigning genomic annotation...       2026-10-01 11:30:33 AM 
-&gt;&gt; adding gene annotation...             2026-10-01 11:30:35 AM 
-&gt;&gt; assigning chromosome lengths          2026-10-01 11:30:36 AM 
-&gt;&gt; done...                   2026-10-01 11:30:36 AM </code></pre>
+<pre><code>&gt;&gt; preparing features information...         2026-12-23 11:07:45 AM 
+&gt;&gt; identifying nearest features...       2026-12-23 11:07:45 AM 
+&gt;&gt; calculating distance from peak to TSS...  2026-12-23 11:07:46 AM 
+&gt;&gt; assigning genomic annotation...       2026-12-23 11:07:46 AM 
+&gt;&gt; adding gene annotation...             2026-12-23 11:07:48 AM 
+&gt;&gt; assigning chromosome lengths          2026-12-23 11:07:49 AM 
+&gt;&gt; done...                   2026-12-23 11:07:49 AM </code></pre>
 <pre class="r"><code># Convert to clean data frames
 df_baseline &lt;- as.data.frame(anno_baseline)
 df_followup &lt;- as.data.frame(anno_followup)
