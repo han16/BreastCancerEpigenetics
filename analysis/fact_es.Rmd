@@ -1,0 +1,155 @@
+---
+title: "FACT_ES analysis"
+output:
+  workflowr::wflow_html:
+    code_folding: hide
+    toc: true
+date: "2026-12-23"
+---
+
+
+
+
+
+```{r, message=F, warning=F}
+rm(list=ls())
+library(rprojroot)
+root <- rprojroot::find_rstudio_root_file()
+library(dplyr)
+library(purrr)
+library(tidyr)
+library(DT)
+```
+
+
+
+
+```{r, message=F, warning=F}
+
+
+library(readxl)
+library(purrr)
+
+read_excel_tabs <- function(path, sheets = NULL, skip_errors = FALSE, ...) {
+  available_sheets <- excel_sheets(path)
+
+  if (is.null(sheets)) {
+    target_sheets <- available_sheets
+  } else if (is.numeric(sheets)) {
+    target_sheets <- available_sheets[sheets]
+  } else {
+    missing_sheets <- setdiff(sheets, available_sheets)
+    if (length(missing_sheets) > 0) {
+      stop("Sheets not found: ", paste(missing_sheets, collapse = ", "))
+    }
+    target_sheets <- sheets
+  }
+
+  dots <- list(...)
+  if ("sheet" %in% names(dots)) {
+    stop("Pass sheet names/indices via `sheets`, not `...`.")
+  }
+
+  out <- set_names(target_sheets) %>%
+    imap(function(sh, nm) {
+      reader <- function() {
+        do.call(read_excel, c(list(path = path, sheet = sh), dots))
+      }
+      if (!skip_errors) {
+        return(reader())
+      }
+      tryCatch(
+        reader(),
+        error = function(e) {
+          warning(sprintf("Failed to read sheet '%s': %s", nm, conditionMessage(e)), call. = FALSE)
+          NULL
+        }
+      )
+    })
+
+  return(out)
+}
+```
+
+
+
+```{r, message=F, warning=F}
+library(readxl)
+fact_es=read_excel_tabs(file.path(root, "..\\fasting_project\\FACT-ES_Deidentified_Change_Scores.xlsx"))
+
+long_scores=fact_es$Long_Scores
+```
+
+
+```{r, message=F, warning=F}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+score_cols <- c("PWB", "SWB", "EWB", "FWB", "ESS", "FACT_ES_Total")
+
+df_plot <- long_scores %>%
+  mutate(
+    Study_ID  = factor(Study_ID),
+    Study_Day = factor(Study_Day, levels = c(1, 90, 180))
+  ) %>%
+  pivot_longer(
+    cols      = all_of(score_cols),
+    names_to  = "Variable",
+    values_to = "Score"
+  ) %>%
+  mutate(Variable = factor(Variable, levels = score_cols))
+
+cohort_summary <- df_plot %>%
+  group_by(Variable, Study_Day) %>%
+  summarise(
+    mean_score = mean(Score, na.rm = TRUE),
+    sd_score   = sd(Score, na.rm = TRUE),
+    .groups    = "drop"
+  )
+
+p_trajectories <- ggplot(df_plot, aes(x = Study_Day, y = Score, group = Study_ID)) +
+  # Within-patient trajectories
+  geom_line(aes(color = Study_ID), alpha = 0.65, linewidth = 0.8) +
+  geom_point(aes(color = Study_ID), size = 2, alpha = 0.85) +
+  # Between-patient cohort mean +/- SD
+  geom_errorbar(
+    data = cohort_summary,
+    aes(x = Study_Day, ymin = mean_score - sd_score, ymax = mean_score + sd_score, group = Variable),
+    inherit.aes = FALSE,
+    width = 0.14,
+    linewidth = 0.8,
+    color = "#1a1a1a"
+  ) +
+  geom_line(
+    data = cohort_summary,
+    aes(x = Study_Day, y = mean_score, group = Variable),
+    inherit.aes = FALSE,
+    linewidth = 1.3,
+    color = "#1a1a1a"
+  ) +
+  geom_point(
+    data = cohort_summary,
+    aes(x = Study_Day, y = mean_score, group = Variable),
+    inherit.aes = FALSE,
+    size = 3,
+    color = "#1a1a1a"
+  ) +
+  facet_wrap(~ Variable, scales = "free_y", ncol = 3) +
+  labs(
+    title    = "Within- and Between-Patient Longitudinal Trajectories",
+    subtitle = "Colored lines = individual patients (within); black line & error bars = cohort mean ± SD (between)",
+    x        = "Study Day",
+    y        = "Score",
+    color    = "Study ID"
+  ) +
+  theme_bw(base_size = 11) +
+  theme(
+    strip.background = element_rect(fill = "#f1f3f5", color = NA),
+    strip.text       = element_text(face = "bold"),
+    panel.grid.minor = element_blank(),
+    legend.position  = "bottom"
+  )
+
+print(p_trajectories)
+```
