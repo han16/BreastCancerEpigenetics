@@ -3,16 +3,18 @@ output_dir: ../docs
 navbar:
   title: BreastCancerEpigenetics
   left:
-  - text: Home
-    href: index.html
-  - text: About
-    href: about.html
-  - text: License
-    href: license.html
+  - text: one patient sample 
+    href: one_patient_sample.html
+  - text: four+two patient samples
+    href: four_patient_samples.html
+  - text: clinical data
+    href: clinic_data_analysis.html
+  - text: FACT ES analysis 
+    href: fact_es.html
   right:
-  - icon: fab fa-github
-    text: Source code
-    href: https://github.com/han16/BreastCancerEpigenetics
+  - icon: 
+    text: 
+    href: 
 output:
   workflowr::wflow_html:
     toc: yes
